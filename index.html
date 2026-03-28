@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lộ trình học Vật lý 11 — Chương 4</title>
+<style>
+  :root {
+    --blue50:#E6F1FB;--blue100:#B5D4F4;--blue600:#185FA5;--blue800:#0C447C;
+    --teal50:#E1F5EE;--teal600:#0F6E56;--teal800:#085041;
+    --amber50:#FAEEDA;--amber600:#854F0B;--amber800:#633806;
+    --purple50:#EEEDFE;--purple600:#534AB7;--purple800:#3C3489;
+    --green50:#EAF3DE;--green600:#3B6D11;--green800:#27500A;
+    --bg-primary:#ffffff;--bg-secondary:#f5f4f0;
+    --text-primary:#1a1a18;--text-secondary:#6b6b66;
+    --border:#e0dfd8;--radius-md:8px;--radius-lg:12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --blue50:#042C53;--blue600:#85B7EB;--blue800:#B5D4F4;
+      --teal50:#04342C;--teal600:#5DCAA5;--teal800:#9FE1CB;
+      --amber50:#412402;--amber600:#EF9F27;--amber800:#FAC775;
+      --purple50:#26215C;--purple600:#AFA9EC;--purple800:#CECBF6;
+      --green50:#173404;--green600:#97C459;--green800:#C0DD97;
+      --bg-primary:#1e1e1c;--bg-secondary:#2a2a28;
+      --text-primary:#e8e7e0;--text-secondary:#9c9a92;
+      --border:#3a3a38;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg-secondary); color: var(--text-primary); padding: 24px 16px; min-height: 100vh; }
+  .container { max-width: 680px; margin: 0 auto; }
+  .header { margin-bottom: 1.25rem; }
+  .header h1 { font-size: 20px; font-weight: 500; margin-bottom: 4px; }
+  .header p { font-size: 13px; color: var(--text-secondary); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tab { font-size: 12px; padding: 5px 12px; border-radius: 20px; cursor: pointer; border: 0.5px solid var(--border); background: var(--bg-secondary); color: var(--text-secondary); transition: all .15s; user-select: none; }
+  .tab.active { background: #E6F1FB; color: var(--blue800); border-color: transparent; font-weight: 500; }
+  @media (prefers-color-scheme: dark) { .tab.active { background: var(--blue50); color: var(--blue800); } }
+  .week-card { background: var(--bg-primary); border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .week-header { padding: 12px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 0.5px solid var(--border); }
+  .badge { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+  .week-title { font-size: 15px; font-weight: 500; }
+  .week-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .days-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .day { padding: 10px 14px; border-right: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+  .day:nth-child(even) { border-right: none; }
+  .day:nth-last-child(-n+2) { border-bottom: none; }
+  .day-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; font-weight: 500; letter-spacing: .3px; }
+  .day-task { font-size: 13px; color: var(--text-primary); line-height: 1.5; }
+  .day-detail { font-size: 11px; color: var(--text-secondary); margin-top: 3px; line-height: 1.4; }
+  .tip-box { margin: 0 16px 14px; padding: 10px 12px; border-radius: 8px; border-left: 3px solid; margin-top: 14px; }
+  .tip-box p { font-size: 12px; line-height: 1.6; }
+  .metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 16px; background: var(--bg-secondary); border-top: 0.5px solid var(--border); }
+  .metric { text-align: center; }
+  .metric-num { font-size: 20px; font-weight: 500; }
+  .metric-lbl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Lộ trình học Vật lý 11 — Chương 4</h1>
+    <p>Dòng điện không đổi · 5 tuần · 1–2h/ngày · Mục tiêu 9–10 điểm · CTST</p>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="show(1)">Tuần 1</div>
+    <div class="tab" onclick="show(2)">Tuần 2</div>
+    <div class="tab" onclick="show(3)">Tuần 3</div>
+    <div class="tab" onclick="show(4)">Tuần 4</div>
+    <div class="tab" onclick="show(5)">Tuần 5</div>
+  </div>
+
+  <!-- TUẦN 1 -->
+  <div id="w1" class="week-card">
+    <div class="week-header">
+      <span class="badge" style="background:var(--blue50);color:var(--blue800)">Tuần 1</span>
+      <div><div class="week-title">Bài 16–17: Dòng điện & Điện trở</div><div class="week-sub">Xây nền lý thuyết vững chắc</div></div>
+    </div>
+    <div class="days-grid">
+      <div class="day"><div class="day-label">THỨ 2</div><div class="day-task">📖 Đọc lại Bài 16 SGK</div><div class="day-detail">Khái niệm dòng điện, cường độ dòng điện, chiều quy ước. Ghi tóm tắt công thức I = q/t</div></div>
+      <div class="day"><div class="day-label">THỨ 3</div><div class="day-task">✏️ Bài tập Bài 16 — SBT CTST</div><div class="day-detail">Làm hết bài tập cơ bản. Chú ý đổi đơn vị (mA → A, μC → C)</div></div>
+      <div class="day"><div class="day-label">THỨ 4</div><div class="day-task">📖 Đọc Bài 17: Điện trở & Định luật Ohm</div><div class="day-detail">Nắm R = U/I, các yếu tố ảnh hưởng điện trở, điện trở suất ρ</div></div>
+      <div class="day"><div class="day-label">THỨ 5</div><div class="day-task">✏️ Bài tập Bài 17 — SBT CTST</div><div class="day-detail">Bài tập định luật Ohm, tính điện trở dây dẫn theo ρ, L, S</div></div>
+      <div class="day"><div class="day-label">THỨ 6</div><div class="day-task">🔁 Ôn tập + bài nâng cao</div><div class="day-detail">Làm 5 bài tập nâng cao trộn Bài 16+17. Vẽ sơ đồ tư duy 2 bài</div></div>
+      <div class="day"><div class="day-label">THỨ 7 + CN</div><div class="day-task">🧪 Làm đề nhỏ tự luyện</div><div class="day-detail">10 câu trắc nghiệm + 2 bài tự luận Bài 16–17. Sửa lỗi sai</div></div>
+    </div>
+    <div class="tip-box" style="background:var(--blue50);border-color:var(--blue600)"><p style="color:var(--blue800)">💡 <strong>Trọng tâm tuần 1:</strong> Thuộc lòng I = q/t và R = ρL/S. Nhiều học sinh nhầm chiều dòng điện với chiều electron — ghi chú rõ ràng ngay từ đầu.</p></div>
+    <div class="metric-row">
+      <div class="metric"><div class="metric-num" style="color:var(--blue600)">2</div><div class="metric-lbl">Bài học</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--blue600)">~8h</div><div class="metric-lbl">Tổng thời gian</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--blue600)">30+</div><div class="metric-lbl">Bài tập</div></div>
+    </div>
+  </div>
+
+  <!-- TUẦN 2 -->
+  <div id="w2" class="week-card hidden">
+    <div class="week-header">
+      <span class="badge" style="background:var(--teal50);color:var(--teal800)">Tuần 2</span>
+      <div><div class="week-title">Bài 18–19: Nguồn điện & Năng lượng</div><div class="week-sub">Hiểu bản chất nguồn điện, công suất</div></div>
+    </div>
+    <div class="days-grid">
+      <div class="day"><div class="day-label">THỨ 2</div><div class="day-task">📖 Đọc Bài 18: Nguồn điện</div><div class="day-detail">Suất điện động ξ, điện trở trong r, định luật Ohm toàn mạch</div></div>
+      <div class="day"><div class="day-label">THỨ 3</div><div class="day-task">✏️ Bài tập Bài 18 — SBT CTST</div><div class="day-detail">Tập trung mạch có nguồn: tính U mạch ngoài, hiệu suất nguồn</div></div>
+      <div class="day"><div class="day-label">THỨ 4</div><div class="day-task">📖 Đọc Bài 19: Năng lượng & Công suất</div><div class="day-detail">A = UIt, P = UI, P = I²R, định luật Jun–Lenxơ Q = I²Rt</div></div>
+      <div class="day"><div class="day-label">THỨ 5</div><div class="day-task">✏️ Bài tập Bài 19 — SBT CTST</div><div class="day-detail">Bài tính công suất thiết bị, điện năng tiêu thụ, tính tiền điện</div></div>
+      <div class="day"><div class="day-label">THỨ 6</div><div class="day-task">🔁 Ôn tập + nâng cao</div><div class="day-detail">Bài toán nguồn điện kết hợp năng lượng. Chú ý bài toán hiệu suất</div></div>
+      <div class="day"><div class="day-label">THỨ 7 + CN</div><div class="day-task">🧪 Đề kiểm tra nhỏ</div><div class="day-detail">10 câu trắc nghiệm + 2 tự luận. Ôn lại Tuần 1 nếu còn lỗ hổng</div></div>
+    </div>
+    <div class="tip-box" style="background:var(--teal50);border-color:var(--teal600)"><p style="color:var(--teal800)">💡 <strong>Trọng tâm tuần 2:</strong> Phân biệt rõ ξ (suất điện động) và U (hiệu điện thế mạch ngoài). Công thức U = ξ − Ir là "chìa khoá" của Bài 18.</p></div>
+    <div class="metric-row">
+      <div class="metric"><div class="metric-num" style="color:var(--teal600)">2</div><div class="metric-lbl">Bài học</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--teal600)">~8h</div><div class="metric-lbl">Tổng thời gian</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--teal600)">30+</div><div class="metric-lbl">Bài tập</div></div>
+    </div>
+  </div>
+
+  <!-- TUẦN 3 -->
+  <div id="w3" class="week-card hidden">
+    <div class="week-header">
+      <span class="badge" style="background:var(--amber50);color:var(--amber800)">Tuần 3</span>
+      <div><div class="week-title">Luyện đề + Bài toán tổng hợp</div><div class="week-sub">Kết nối 4 bài, nâng tầm tư duy</div></div>
+    </div>
+    <div class="days-grid">
+      <div class="day"><div class="day-label">THỨ 2</div><div class="day-task">📋 Ôn hệ thống toàn chương</div><div class="day-detail">Vẽ sơ đồ tư duy tổng thể cả 4 bài. Liệt kê tất cả công thức</div></div>
+      <div class="day"><div class="day-label">THỨ 3</div><div class="day-task">✏️ Bài toán mạch điện tổng hợp</div><div class="day-detail">Mạch nối tiếp, song song kết hợp nguồn điện — bài loại khó</div></div>
+      <div class="day"><div class="day-label">THỨ 4</div><div class="day-task">✏️ Bài toán năng lượng nâng cao</div><div class="day-detail">Bài toán hiệu suất, tối ưu công suất tiêu thụ ở mạch ngoài</div></div>
+      <div class="day"><div class="day-label">THỨ 5</div><div class="day-task">🧪 Làm đề 45 phút (lần 1)</div><div class="day-detail">30 câu trắc nghiệm toàn chương theo format thi cuối kì</div></div>
+      <div class="day"><div class="day-label">THỨ 6</div><div class="day-task">🔍 Phân tích đề + sửa lỗi</div><div class="day-detail">Phân loại lỗi sai: lý thuyết / công thức / tính toán. Ghi chú lại</div></div>
+      <div class="day"><div class="day-label">THỨ 7 + CN</div><div class="day-task">💪 Bài tập nâng cao tổng hợp</div><div class="day-detail">Làm bài tập 9–10 điểm: bài toán ghép nguồn, mạch cầu (nếu có)</div></div>
+    </div>
+    <div class="tip-box" style="background:var(--amber50);border-color:var(--amber600)"><p style="color:var(--amber800)">💡 <strong>Trọng tâm tuần 3:</strong> Đây là tuần then chốt. Học sinh đạt 9–10 thường giỏi ở bài toán tối ưu công suất (P_ngoài max khi R = r) và bài toán ghép nguồn.</p></div>
+    <div class="metric-row">
+      <div class="metric"><div class="metric-num" style="color:var(--amber600)">1</div><div class="metric-lbl">Đề thử</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--amber600)">~9h</div><div class="metric-lbl">Tổng thời gian</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--amber600)">Tổng hợp</div><div class="metric-lbl">Dạng bài</div></div>
+    </div>
+  </div>
+
+  <!-- TUẦN 4 -->
+  <div id="w4" class="week-card hidden">
+    <div class="week-header">
+      <span class="badge" style="background:var(--purple50);color:var(--purple800)">Tuần 4</span>
+      <div><div class="week-title">Luyện đề chuyên sâu</div><div class="week-sub">Tốc độ, độ chính xác, bẫy đề</div></div>
+    </div>
+    <div class="days-grid">
+      <div class="day"><div class="day-label">THỨ 2</div><div class="day-task">📋 Ôn lại điểm yếu tuần 3</div><div class="day-detail">Xem lại list lỗi sai đã ghi. Làm lại đúng các bài đó</div></div>
+      <div class="day"><div class="day-label">THỨ 3</div><div class="day-task">🧪 Đề 45 phút (lần 2)</div><div class="day-detail">Đề mới, bấm giờ nghiêm túc. So sánh kết quả với lần 1</div></div>
+      <div class="day"><div class="day-label">THỨ 4</div><div class="day-task">🔍 Phân tích bẫy trong đề</div><div class="day-detail">Nhận diện các dạng bẫy: đổi đơn vị, dấu hiệu điện trở trong, đoản mạch</div></div>
+      <div class="day"><div class="day-label">THỨ 5</div><div class="day-task">✏️ Luyện tự luận chuyên sâu</div><div class="day-detail">3–4 bài tự luận mức khó: giải trình bày rõ ràng, đủ bước</div></div>
+      <div class="day"><div class="day-label">THỨ 6</div><div class="day-task">🧪 Đề 45 phút (lần 3)</div><div class="day-detail">Mục tiêu: xử lý đúng ≥ 27/30 câu trong 45 phút</div></div>
+      <div class="day"><div class="day-label">THỨ 7 + CN</div><div class="day-task">💪 Ôn lý thuyết lần cuối</div><div class="day-detail">Đọc lại toàn bộ phần lý thuyết SGK. Kiểm tra flashcard công thức</div></div>
+    </div>
+    <div class="tip-box" style="background:var(--purple50);border-color:var(--purple600)"><p style="color:var(--purple800)">💡 <strong>Trọng tâm tuần 4:</strong> Luyện tốc độ làm bài. Mục tiêu trắc nghiệm: 1–1.5 phút/câu. Bài tự luận phải trình bày đủ bước — mất điểm khi thiếu đơn vị hoặc bỏ qua bước trung gian.</p></div>
+    <div class="metric-row">
+      <div class="metric"><div class="metric-num" style="color:var(--purple600)">3</div><div class="metric-lbl">Đề thử</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--purple600)">~10h</div><div class="metric-lbl">Tổng thời gian</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--purple600)">90+%</div><div class="metric-lbl">Mục tiêu đúng</div></div>
+    </div>
+  </div>
+
+  <!-- TUẦN 5 -->
+  <div id="w5" class="week-card hidden">
+    <div class="week-header">
+      <span class="badge" style="background:var(--green50);color:var(--green800)">Tuần 5</span>
+      <div><div class="week-title">Ôn thi cuối kì — Sprint nước rút</div><div class="week-sub">Giữ phong độ, không học nhồi nhét</div></div>
+    </div>
+    <div class="days-grid">
+      <div class="day"><div class="day-label">THỨ 2</div><div class="day-task">📋 Ôn hệ thống công thức</div><div class="day-detail">Đọc nhanh sơ đồ tư duy. Viết lại công thức không nhìn tài liệu</div></div>
+      <div class="day"><div class="day-label">THỨ 3</div><div class="day-task">🧪 Đề cuối kì giả lập (lần 4)</div><div class="day-detail">Làm đề đúng thời gian như thi thật. Không tra tài liệu</div></div>
+      <div class="day"><div class="day-label">THỨ 4</div><div class="day-task">🔍 Sửa đề + chốt kiến thức</div><div class="day-detail">Chỉ sửa bài sai, không học thêm nội dung mới</div></div>
+      <div class="day"><div class="day-label">THỨ 5</div><div class="day-task">✏️ Ôn trọng tâm dạng thi</div><div class="day-detail">Làm 10–15 câu trắc nghiệm dạng "hay gặp". Ôn tự luận 2–3 bài</div></div>
+      <div class="day"><div class="day-label">THỨ 6</div><div class="day-task">😴 Nghỉ ngơi + ôn nhẹ</div><div class="day-detail">Đọc lại công thức 30 phút. Ngủ đủ giấc trước ngày thi</div></div>
+      <div class="day"><div class="day-label">THỨ 7</div><div class="day-task">🎯 THI CUỐI KÌ</div><div class="day-detail">Tự tin, bình tĩnh. Đọc kỹ đề, làm câu dễ trước!</div></div>
+    </div>
+    <div class="tip-box" style="background:var(--green50);border-color:var(--green600)"><p style="color:var(--green800)">💡 <strong>Trọng tâm tuần 5:</strong> Không học nội dung mới. Chỉ củng cố và giữ phong độ. Ngủ đủ 7–8 tiếng — não cần nghỉ để tổng hợp kiến thức trước kì thi.</p></div>
+    <div class="metric-row">
+      <div class="metric"><div class="metric-num" style="color:var(--green600)">1</div><div class="metric-lbl">Đề giả lập</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--green600)">~6h</div><div class="metric-lbl">Tổng thời gian</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--green600)">🎯</div><div class="metric-lbl">Ngày thi!</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(n) {
+  for (let i = 1; i <= 5; i++) {
+    document.getElementById('w' + i).classList.add('hidden');
+    document.querySelectorAll('.tab')[i - 1].classList.remove('active');
+  }
+  document.getElementById('w' + n).classList.remove('hidden');
+  document.querySelectorAll('.tab')[n - 1].classList.add('active');
+}
+</script>
+</body>
+</html>
